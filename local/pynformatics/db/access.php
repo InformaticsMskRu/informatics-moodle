@@ -34,6 +34,9 @@ $local_pynformatics_capabilities = array(
 	'moodle/ejudge_submits:comment' => array(
 		'captype' => 'read',
 		'contextlevel' => CONTEXT_SYSTEM,
+		'archetypes' => array(
+			'manager' => CAP_ALLOW,
+		),
 	),
 	'moodle/source_tree:manage_contest' => array(
 		'captype' => 'write',
