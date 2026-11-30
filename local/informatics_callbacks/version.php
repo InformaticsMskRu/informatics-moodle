@@ -1,6 +1,6 @@
 <?php
 
-$plugin->version  = 2020071407;
+$plugin->version  = 2026113000;
 $plugin->requires = 2019112400;
 $plugin->component = 'local_informatics_callbacks';
 $plugin->cron     = 0;
