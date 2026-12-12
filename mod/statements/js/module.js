@@ -356,13 +356,18 @@ require(['jquery', 'jqueryui', 'tmpl', 'handlebars'], function(jQuery) {
             }
 
             function Comment(run_id) {
+                var params = {
+                    run_id : run_id,
+                    comment :  jQuery("#comment_text"+ run_id)[0].value,
+                    lines : ""
+                };
+                var course_id = jQuery('#course_id').html();
+                if (course_id) {
+                    params["course_id"] = course_id;
+                }
                 jQuery.post(
                     "/py/comment/add",
-                    {
-                        run_id : run_id,
-                        comment :  jQuery("#comment_text"+ run_id)[0].value,
-                        lines : ""
-                    },
+                    params,
                     function() {
                         jQuery.ajax({
                             url: "/py/comment/get/" + run_id,
