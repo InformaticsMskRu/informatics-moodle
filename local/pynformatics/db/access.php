@@ -38,6 +38,11 @@ $local_pynformatics_capabilities = array(
 			'manager' => CAP_ALLOW,
 		),
 	),
+	// Moderation of rubricator tags in py-source. No archetype: site admins, or roles it is assigned to by hand.
+	'moodle/source_tree:edit' => array(
+		'captype' => 'write',
+		'contextlevel' => CONTEXT_SYSTEM,
+	),
 	'moodle/source_tree:manage_contest' => array(
 		'captype' => 'write',
 		'contextlevel' => CONTEXT_SYSTEM,
