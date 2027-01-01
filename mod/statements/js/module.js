@@ -100,15 +100,6 @@ require(['jquery', 'jqueryui', 'tmpl', 'handlebars'], function(jQuery) {
 		}
 	}
 
-	function hint_toggle() {
-		if (document.getElementById("hint-list").style.display == 'none') {
-					document.getElementById("hint-list").style.display = 'block';
-		}
-		else {
-					document.getElementById("hint-list").style.display = 'none';
-		}
-	}
-
 	function add_sources_show(problem_id) {
 		if (document.getElementById("add_sources").style.display == 'none') {
 			document.getElementById("add_sources").style.display = 'block';
