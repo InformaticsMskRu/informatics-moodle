@@ -34,7 +34,7 @@ $services = array(
 		'restrictedusers' => 1,
 	),
 	'rmatics_back' => array(
-		'functions' => array ('local_pynformatics_get_user'),
+		'functions' => array ('local_pynformatics_get_user', 'core_auth_request_password_reset'),
 		'enabled' => 1,
 		'restrictedusers' => 1,
 		'shortname' => 'rmatics_back',

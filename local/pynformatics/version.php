@@ -1,6 +1,6 @@
 <?php
 
-$plugin->version  = 2027010200;
+$plugin->version  = 2027010201;
 $plugin->requires = 2019112400;
 $plugin->component = 'local_pynformatics';
 $plugin->cron     = 0;
