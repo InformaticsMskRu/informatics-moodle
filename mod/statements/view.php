@@ -481,7 +481,6 @@ if ($show_statements) {
 					
 //				}
 //				$content .= " :: <a href=\"#\" onClick='cur_subjects_show(".$problem_id.")'>Темы</a>";
-//				$content .= " :: <a href=\"#\" onClick='ideal_toggle();'>Лучшие решения</a>";
 	//			if(isadmin()) {
         //  $content .= " :: <a href=\"#\" onClick='hint_toggle();'>Подсказки</a>";
 	//			}
@@ -533,14 +532,9 @@ if ($show_statements) {
 			$statement_id = 'null';
 		}	
 		$content .= "<div id='problem_data' style='display: none' limit_action='".$limit_action."' problem_id='".$problem_id."' sample_tests='".$chapter->sample_tests."' statement_id='".$statement_id."'></div>";
-        if(isset($_GET['ideal']))
-            $content .= "<div id='ideal-solutions'></div>";  
-        else
-		    $content .= "<div id='ideal-solutions' style='display:none;'></div>";    
 		$content .= "<div id='hint-list' style='display:none;'></div>";
     $content .='<script type="text/javascript" src="/mod/statements/lib/prism/prism.js"></script>';
     $content .='<link type="text/css" href="/mod/statements/lib/prism/prism.css" rel="stylesheet" />';
-#	<script>jQuery.post("/py/ideal/get_by_problem_html?problem_id=' . $chapterid . '" , {}, function(result) {jQuery("#ideal-solutions").html(result);prettyPrint();});</script>';
 #    $content .='<script>jQuery.get("/py/hint/get_by_problem_html?problem_id=' . $chapterid . '" , function(result) {jQuery("#hint-list").html(result);prettyPrint();});</script>';
 	// Statement and sample tests are loaded from the API and
 	// rendered client-side (js/statement_api.js).

@@ -100,15 +100,6 @@ require(['jquery', 'jqueryui', 'tmpl', 'handlebars'], function(jQuery) {
 		}
 	}
 
-	function ideal_toggle() {
-		if (document.getElementById("ideal-solutions").style.display == 'none') {
-					document.getElementById("ideal-solutions").style.display = 'block';
-		}
-		else {
-					document.getElementById("ideal-solutions").style.display = 'none';
-		}
-	}
-
 	function hint_toggle() {
 		if (document.getElementById("hint-list").style.display == 'none') {
 					document.getElementById("hint-list").style.display = 'block';
