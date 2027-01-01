@@ -5,6 +5,11 @@ $local_pynformatics_capabilities = array(
 		'captype' => 'read',
 		'contextlevel' => CONTEXT_SYSTEM,
 	),
+	// Read any user's roles. No archetype: only for the rmatics-back service account.
+	'local/pynformatics:view_user_roles' => array(
+		'captype' => 'read',
+		'contextlevel' => CONTEXT_SYSTEM,
+	),
 	'local/pynformatics:problem_edit' => array(
 		'captype' => 'write',
 		'contextlevel' => CONTEXT_SYSTEM,

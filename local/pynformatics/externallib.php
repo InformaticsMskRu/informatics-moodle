@@ -66,6 +66,83 @@ class local_pynformatics_external extends external_api {
 			))
 		));
 	}
+
+	public static function get_own_user_parameters() {
+		return new external_function_parameters(array());
+	}
+
+	// Who the token belongs to, with the shortnames of the roles assigned to them in any context.
+	public static function get_own_user() {
+		global $USER, $DB;
+
+		self::validate_context(context_system::instance());
+
+		return self::user_with_roles($USER);
+	}
+
+	public static function get_own_user_returns() {
+		return self::user_with_roles_returns();
+	}
+
+	public static function get_user_parameters() {
+		return new external_function_parameters(array(
+			'userid' => new external_value(PARAM_INT, 'user id')
+		));
+	}
+
+	// The same for any user, for a service token: rmatics-back has no user token when it refreshes a session.
+	public static function get_user($userid) {
+		global $DB;
+
+		$params = self::validate_parameters(self::get_user_parameters(), array('userid' => $userid));
+
+		$context = context_system::instance();
+		self::validate_context($context);
+		require_capability('local/pynformatics:view_user_roles', $context);
+
+		$user = $DB->get_record('user', array('id' => $params['userid'], 'deleted' => 0, 'suspended' => 0));
+		if (!$user) {
+			throw new moodle_exception('invaliduser');
+		}
+
+		return self::user_with_roles($user);
+	}
+
+	public static function get_user_returns() {
+		return self::user_with_roles_returns();
+	}
+
+	private static function user_with_roles($user) {
+		global $DB;
+
+		$roles = $DB->get_fieldset_sql(
+			'SELECT DISTINCT r.shortname
+			   FROM {role} r
+			   JOIN {role_assignments} ra ON ra.roleid = r.id
+			  WHERE ra.userid = ?',
+			array($user->id)
+		);
+
+		return array(
+			'id' => $user->id,
+			'username' => $user->username,
+			'firstname' => $user->firstname,
+			'lastname' => $user->lastname,
+			'email' => $user->email,
+			'roles' => $roles,
+		);
+	}
+
+	private static function user_with_roles_returns() {
+		return new external_single_structure(array(
+			'id' => new external_value(PARAM_INT, 'user id'),
+			'username' => new external_value(PARAM_RAW, 'username'),
+			'firstname' => new external_value(PARAM_RAW, 'first name'),
+			'lastname' => new external_value(PARAM_RAW, 'last name'),
+			'email' => new external_value(PARAM_RAW, 'email'),
+			'roles' => new external_multiple_structure(new external_value(PARAM_RAW, 'role shortname'))
+		));
+	}
 }
 
 ?>
