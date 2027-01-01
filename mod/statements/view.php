@@ -482,7 +482,6 @@ if ($show_statements) {
 //				}
 //				$content .= " :: <a href=\"#\" onClick='cur_subjects_show(".$problem_id.")'>Темы</a>";
 	//			if(isadmin()) {
-        //  $content .= " :: <a href=\"#\" onClick='hint_toggle();'>Подсказки</a>";
 	//			}
 
 	//	if (isadmin()) {
@@ -532,10 +531,8 @@ if ($show_statements) {
 			$statement_id = 'null';
 		}	
 		$content .= "<div id='problem_data' style='display: none' limit_action='".$limit_action."' problem_id='".$problem_id."' sample_tests='".$chapter->sample_tests."' statement_id='".$statement_id."'></div>";
-		$content .= "<div id='hint-list' style='display:none;'></div>";
     $content .='<script type="text/javascript" src="/mod/statements/lib/prism/prism.js"></script>';
     $content .='<link type="text/css" href="/mod/statements/lib/prism/prism.css" rel="stylesheet" />';
-#    $content .='<script>jQuery.get("/py/hint/get_by_problem_html?problem_id=' . $chapterid . '" , function(result) {jQuery("#hint-list").html(result);prettyPrint();});</script>';
 	// Statement and sample tests are loaded from the API and
 	// rendered client-side (js/statement_api.js).
 	$content .= "<div class='statement-api-content' data-problem-id='" . intval($problem_id) . "'></div>";
